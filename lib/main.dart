@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
-import 'dart:async'; // Import for Timer
-import 'package:vrone_realtor/features/auth/presentation/login_screen.dart'; // Import LoginScreen
+import 'package:flutter_riverpod/flutter_riverpod.dart'; // Import Riverpod
+import 'dart:async';
+import 'package:vrone_realtor/features/auth/presentation/login_screen.dart';
 
 void main() {
-  runApp(const VroneRealtorApp());
+  runApp(
+    // Wrap the entire app in a ProviderScope
+    const ProviderScope(
+      child: VroneRealtorApp(),
+    ),
+  );
 }
 
 class VroneRealtorApp extends StatelessWidget {
