@@ -1,0 +1,122 @@
+
+# IMPLEMENTATION.md: VRone Realtor App
+
+This document outlines the phased implementation plan for the VRone Realtor App.
+
+After completing a task, if any `TODO`s were added to the code or if a feature was not fully implemented, new tasks will be added to this plan to ensure everything is completed.
+
+## Journal
+
+*This section will be updated chronologically after each phase to log actions taken, things learned, surprises, and deviations from the plan.*
+
+---
+
+## Phase 1: Project Initialization & Setup
+
+The goal of this phase is to create a clean, version-controlled Flutter project with a proper splash screen, ready for feature development.
+
+- [ ] Create an empty Flutter package in the current directory (`vrone_realtor`) that supports all default platforms.
+- [ ] Initialize a Git repository and create an initial commit on the `main` branch.
+- [ ] Remove boilerplate files from the `lib/` and `test/` directories.
+- [ ] Create an `assets/images` directory and add the design JPGs (`VronLoading.jpg`, `Vron_hero.jpg`, etc.) to it.
+- [ ] Update `pubspec.yaml` to declare the assets directory.
+- [ ] Update the `description` in `pubspec.yaml` and set the version to `0.1.0`.
+- [ ] Create a `CHANGELOG.md` file with an initial entry for version `0.1.0`.
+- [ ] Update the `README.md` file with a simple placeholder description.
+- [ ] Add necessary initial dependencies to `pubspec.yaml` (`flutter_riverpod`, `graphql_flutter`, `shared_preferences`).
+- [ ] Implement a basic splash screen based on the `VronLoading.jpg` design.
+- [ ] After creating the project, ask the user for their preferred device and start the app using the `launch_app` tool.
+
+---
+
+## Phase 2: Authentication & GraphQL Client
+
+This phase will implement the user login and logout functionality based on the provided design.
+
+- [ ] Implement the folder structure for the `auth` feature as outlined in `DESIGN.md`.
+- [ ] Build the UI for the login screen, meticulously matching the `Vron_hero.jpg` design.
+- [ ] Create the data handling logic for the custom authentication flow (Base64 encoding, header construction).
+- [ ] Implement a repository for securely storing and retrieving the `AUTH_CODE` using `shared_preferences`.
+- [ ] Implement the state management logic (using Riverpod) for the sign-in and sign-out process, connecting the UI to the auth logic.
+- [ ] Configure the `graphql_flutter` client with the proper auth link to include the dynamic authorization headers.
+- [ ] **End-of-Phase Steps:**
+    - [ ] Create unit tests for the authentication logic (token generation, storage).
+    - [ ] Create widget tests for the login screen UI.
+    - [ ] Run `dart_fix`, `analyze_files`, and `dart_format`.
+    - [ ] Run all tests.
+    - [ ] Review changes, propose a commit message, and wait for user approval before committing.
+    - [ ] Use `hot_reload` to update the running app.
+
+---
+
+## Phase 3: Core App Structure & Project Viewing
+
+This phase will build the main app shell and the project list screen based on the `Vron_Projectlist.jpg` design.
+
+- [ ] Create the main app widget with a `BottomNavigationBar` as shown in `Vron_Projectlist.jpg`.
+- [ ] Create the `projects` feature folder structure.
+- [ ] Implement the GraphQL queries to fetch a list of projects.
+- [ ] Build the UI for the project list screen, replicating the design from `Vron_Projectlist.jpg` and populating it with data from the API.
+- [ ] Build the placeholder UI for the project detail screen (`Vron_projectdetail.jpg`).
+- [ ] Implement state management for fetching and displaying projects.
+- [ ] **End-of-Phase Steps:**
+    - [ ] Create widget tests for the project list UI.
+    - [ ] Run `dart_fix`, `analyze_files`, and `dart_format`.
+    - [ ] Run all tests.
+    - [ ] Review changes, propose a commit message, and wait for user approval before committing.
+    - [ ] Use `hot_reload` to update the running app.
+
+---
+
+## Phase 4: Native Module Proof of Concept (High-Risk)
+
+This phase is a time-boxed effort to tackle the highest-risk items related to 3D scanning.
+
+- [ ] Create the `scanner` feature folder structure.
+- [ ] Set up a Flutter platform channel (`vron.one/scanner`) to bridge communication with native iOS code.
+- [ ] **Task 4.1: Platform & Hardware Check**
+    - [ ] Implement a method on the platform channel, `isSupported()`, that returns `true` only if the device is iOS and has a LiDAR sensor.
+- [ ] **Task 4.2: RoomPlan Integration**
+    - [ ] Add the `flutter_roomplan` package.
+    - [ ] Implement a method `startScan()` that launches the RoomPlan UI and returns the path to the captured `.usdz` file.
+- [ ] **Task 4.3: Navmesh Generation PoC**
+    - [ ] In the native iOS project, integrate the `NavMeshBuilder` Swift library.
+    - [ ] Create a platform channel method `generateNavmeshFromGlbData(data)` that uses `NavMeshBuilder` to generate a navmesh.
+- [ ] **Task 4.4: USDZ to GLB Conversion PoC (HIGH RISK)**
+    - [ ] Begin R&D for an on-device USDZ to GLB conversion solution (e.g., investigating C++ libraries and `dart:ffi`).
+    - [ ] Create a platform channel method `processToGlb(usdzPath)`.
+    - [ ] **Goal:** Successfully convert a single `.usdz` file to `.glb` on the device.
+    - [ ] **Risk Acknowledgement:** This task may fail or require a pivot to a server-side solution as stated in `DESIGN.md`.
+- [ ] **End-of-Phase Steps:**
+    - [ ] No tests are required for this PoC phase.
+    - [ ] Run `dart_fix`, `analyze_files`, and `dart_format` on Dart code.
+    - [ ] Review changes, propose a commit message, and wait for user approval before committing.
+
+---
+
+## Phase 5: Integrating Scanning & Upload Feature
+
+Assuming Phase 4 is successful, this phase will fully integrate the scanning workflow.
+
+- [ ] Conditionally render the "LIDAR" tab and any scanning buttons in the UI based on the `isSupported()` check.
+- [ ] Wire the UI to the `startScan()` platform channel method.
+- [ ] Build the UI to manage the scanning process and display results.
+- [ ] Implement the logic to orchestrate the full processing pipeline: `startScan()` -> `processToGlb()` -> `generateNavmesh()`.
+- [ ] Implement the manual file upload UI for scene `.glb` and navmesh `.glb` files.
+- [ ] Implement the GraphQL mutations for uploading the generated files to a project.
+- [ ] **End-of-Phase Steps:**
+    - [ ] Run `dart_fix`, `analyze_files`, and `dart_format`.
+    - [ ] Run all tests.
+    - [ ] Review changes, propose a commit message, and wait for user approval before committing.
+    - [ ] Use `hot_reload` to update the running app.
+
+---
+
+## Phase 6: Finalization & Documentation
+
+This final phase will focus on polishing the app and creating comprehensive documentation.
+
+- [ ] Thoroughly review and test all application features.
+- [ ] Create a comprehensive `README.md` file for the package.
+- [ ] Create a `GEMINI.md` file that describes the app's purpose and implementation details.
+- [ ] Ask the user to inspect the app and the code one last time and confirm if they are satisfied.
