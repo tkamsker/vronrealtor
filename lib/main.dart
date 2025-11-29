@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'dart:async'; // Import for Timer
+import 'package:vrone_realtor/features/auth/presentation/login_screen.dart'; // Import LoginScreen
 
 void main() {
   runApp(const VroneRealtorApp());
@@ -20,8 +22,24 @@ class VroneRealtorApp extends StatelessWidget {
   }
 }
 
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Timer(const Duration(seconds: 3), () {
+      // Simulate a 3-second splash screen
+      Navigator.of(
+        context,
+      ).pushReplacement(MaterialPageRoute(builder: (_) => const LoginScreen()));
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
