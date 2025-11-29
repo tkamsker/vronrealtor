@@ -1,4 +1,3 @@
-
 # IMPLEMENTATION.md: VRone Realtor App
 
 This document outlines the phased implementation plan for the VRone Realtor App.
@@ -10,22 +9,31 @@ After completing a task, if any `TODO`s were added to the code or if a feature w
 *This section will be updated chronologically after each phase to log actions taken, things learned, surprises, and deviations from the plan.*
 
 ---
+### Phase 1: Project Initialization & Setup - November 29, 2025
+
+**Learnings/Surprises/Deviations:**
+- The `create_project --empty` command already sets the version to `0.1.0`.
+- The initial `.gitignore` created by `flutter create` is already standard.
+- The `launch_app` tool initially failed with a `ProcessException` when using a file URI for the `root` parameter; it requires a plain absolute path.
+- A `TimeoutException` occurred on the second `launch_app` attempt. This was resolved by running `flutter clean` and `flutter pub get` before retrying `launch_app`.
+
+---
 
 ## Phase 1: Project Initialization & Setup
 
 The goal of this phase is to create a clean, version-controlled Flutter project with a proper splash screen, ready for feature development.
 
-- [ ] Create an empty Flutter package in the current directory (`vrone_realtor`) that supports all default platforms.
-- [ ] Initialize a Git repository and create an initial commit on the `main` branch.
-- [ ] Remove boilerplate files from the `lib/` and `test/` directories.
-- [ ] Create an `assets/images` directory and add the design JPGs (`VronLoading.jpg`, `Vron_hero.jpg`, etc.) to it.
-- [ ] Update `pubspec.yaml` to declare the assets directory.
-- [ ] Update the `description` in `pubspec.yaml` and set the version to `0.1.0`.
-- [ ] Create a `CHANGELOG.md` file with an initial entry for version `0.1.0`.
-- [ ] Update the `README.md` file with a simple placeholder description.
-- [ ] Add necessary initial dependencies to `pubspec.yaml` (`flutter_riverpod`, `graphql_flutter`, `shared_preferences`).
-- [ ] Implement a basic splash screen based on the `VronLoading.jpg` design.
-- [ ] After creating the project, ask the user for their preferred device and start the app using the `launch_app` tool.
+- [x] Create an empty Flutter package in the current directory (`vrone_realtor`) that supports all default platforms.
+- [x] Initialize a Git repository and create an initial commit on the `main` branch.
+- [x] Remove boilerplate files from the `lib/` and `test/` directories.
+- [x] Create an `assets/images` directory and add the design JPGs (`VronLoading.jpg`, `Vron_hero.jpg`, etc.) to it.
+- [x] Update `pubspec.yaml` to declare the assets directory.
+- [x] Update the `description` in `pubspec.yaml` and set the version to `0.1.0`.
+- [x] Create a `CHANGELOG.md` file with an initial entry for version `0.1.0`.
+- [x] Update the `README.md` file with a simple placeholder description.
+- [x] Add necessary initial dependencies to `pubspec.yaml` (`flutter_riverpod`, `graphql_flutter`, `shared_preferences`).
+- [x] Implement a basic splash screen based on the `VronLoading.jpg` design.
+- [x] After creating the project, ask the user for their preferred device and start the app using the `launch_app` tool.
 
 ---
 
@@ -89,7 +97,7 @@ This phase is a time-boxed effort to tackle the highest-risk items related to 3D
     - [ ] **Risk Acknowledgement:** This task may fail or require a pivot to a server-side solution as stated in `DESIGN.md`.
 - [ ] **End-of-Phase Steps:**
     - [ ] No tests are required for this PoC phase.
-    - [ ] Run `dart_fix`, `analyze_files`, and `dart_format` on Dart code.
+    - [ ] Run `dart_fix`, `analyze_files`, and `dart_format`.
     - [ ] Review changes, propose a commit message, and wait for user approval before committing.
 
 ---
