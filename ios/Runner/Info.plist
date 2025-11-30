@@ -45,5 +45,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>This app requires camera access to perform 3D room scanning.</string>
+	<key>NSWorldSensingUsageDescription</key>
+	<string>This app uses LiDAR to perform 3D room scanning and detect objects.</string>
 </dict>
 </plist>
