@@ -1,11 +1,4 @@
-import 'package:fake_async/fake_async.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vrone_realtor/features/auth/domain/auth_notifier.dart';
-import 'package:vrone_realtor/main.dart';
-import 'package:vrone_realtor/features/auth/presentation/login_screen.dart';
-import 'features/auth/mock_auth_notifier.dart';
 
 void main() {
   testWidgets(

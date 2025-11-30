@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart'; // Import Riverpod
 import 'dart:async';
-import 'package:vrone_realtor/features/auth/presentation/login_screen.dart';
+import 'package:vrone_realtor/app.dart'; // Missing import for AppScreen
 
 void main() {
   runApp(
     // Wrap the entire app in a ProviderScope
-    const ProviderScope(
-      child: VroneRealtorApp(),
-    ),
+    const ProviderScope(child: VroneRealtorApp()),
   );
 }
 
@@ -43,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
       // Simulate a 3-second splash screen
       Navigator.of(
         context,
-      ).pushReplacement(MaterialPageRoute(builder: (_) => const LoginScreen()));
+      ).pushReplacement(MaterialPageRoute(builder: (_) => AppScreen()));
     });
   }
 

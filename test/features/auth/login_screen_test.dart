@@ -16,8 +16,10 @@ void main() {
           overrides: [
             // Override the real provider with our mock, providing a predictable state
             authNotifierProvider.overrideWith(
-              (ref) => MockAuthNotifier(AuthState(status: AuthStatus.unauthenticated)),
-            )
+              (ref) => MockAuthNotifier(
+                AuthState(status: AuthStatus.unauthenticated),
+              ),
+            ),
           ],
           child: const MaterialApp(home: LoginScreen()),
         ),
@@ -38,14 +40,20 @@ void main() {
             // Override the real provider with a loading state
             authNotifierProvider.overrideWith(
               (ref) => MockAuthNotifier(AuthState(status: AuthStatus.unknown)),
-            )
+            ),
           ],
           child: const MaterialApp(home: LoginScreen()),
         ),
       );
 
       // Verify that the loading indicator is displayed inside the button
-      expect(find.descendant(of: find.byType(ElevatedButton), matching: find.byType(CircularProgressIndicator)), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(ElevatedButton),
+          matching: find.byType(CircularProgressIndicator),
+        ),
+        findsOneWidget,
+      );
     });
   });
 }

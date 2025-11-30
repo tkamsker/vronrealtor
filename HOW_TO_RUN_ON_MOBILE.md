@@ -64,3 +64,6 @@ flutter run
 ```
 
 Flutter will build the app, install it on your connected device, and launch it. You can now test the app directly on your phone. Any changes you make to the code will be applied instantly with hot reload.
+
+
+  launch_app (dart MCP Server) {"target":"lib/main.dart","device":"00008140-0005185602DB001C","root":"/Users/thomaskamsker/Documents/Atom/vron.one/playground/vrone_realtor"}         
